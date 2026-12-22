@@ -11,8 +11,8 @@
     "Config/DefaultEngine.ini": [
       {"kind": "replace", "test": "PackageName=com.drs.xrtest\n", "xr": "PackageName=com.drs.xr\n", "why": "Android package name"},
       {"kind": "ignore", "regex": "(?m)^SecurityToken=.*\\n", "why": "per-project security token"},
-      {"kind": "replace", "test": "GameDefaultMap=/DrsXrTestContent/Maps/DrsXrShowroom_Office.DrsXrShowroom_Office\n", "xr": "GameDefaultMap=/Game/Maps/DrsDefaultMap.DrsDefaultMap\n", "why": "default map: packaged test builds start in the Office showroom from DrsXrTestContent"},
-      {"kind": "replace", "test": "EditorStartupMap=/DrsXrTestContent/Maps/DrsXrShowroom_Hands.DrsXrShowroom_Hands\n", "xr": "EditorStartupMap=/Game/Maps/DrsDefaultMap.DrsDefaultMap\n", "why": "editor startup map: the test project's editor opens the hands showroom from DrsXrTestContent"},
+      {"kind": "replace", "test": "GameDefaultMap=/DrsXrTestContent/Maps/Showroom_Office.Showroom_Office\n", "xr": "GameDefaultMap=/Game/Maps/DefaultMap.DefaultMap\n", "why": "default map: packaged test builds start in the Office showroom from DrsXrTestContent"},
+      {"kind": "replace", "test": "EditorStartupMap=/DrsXrTestContent/Maps/Showroom_Hands.Showroom_Hands\n", "xr": "EditorStartupMap=/Game/Maps/DefaultMap.DefaultMap\n", "why": "editor startup map: the test project's editor opens the hands showroom from DrsXrTestContent"},
       {"kind": "testOnly", "regex": "(?ms)^; Test and showroom map templates from DrsXrTestContent.*?(?=^\\[(?!/Script/UnrealEd\\.UnrealEdEngine\\])|\\Z)", "why": "New Level templates from the test content plugin"}
     ],
     "Config/DefaultGame.ini": [
@@ -22,7 +22,7 @@
     ],
     "DrsXrProject.uproject": [
       {"kind": "replace", "test": "\"Description\": \"Development and test project for DrsXrFramework.\"", "xr": "\"Description\": \"XR project built on DrsXrFramework.\"", "why": "project description"},
-      {"kind": "testOnly", "regex": ",\\n\\t\\t\\{\\n\\t\\t\\t\"Name\": \"(ModelContextProtocol|AllToolsets|Terminal)\",\\n\\t\\t\\t\"Enabled\": true\\n\\t\\t\\}", "why": "MCP editor plugins"}
+      {"kind": "testOnly", "regex": ",\\n\\t\\t\\{\\n\\t\\t\\t\"Name\": \"(ModelContextProtocol|AllToolsets|Terminal|AIAssistant)\",\\n\\t\\t\\t\"Enabled\": true\\n\\t\\t\\}", "why": "dev-only editor plugins: MCP and AIAssistant"}
     ],
     ".gitmodules": [
       {"kind": "testOnly", "regex": "\\[submodule \"Plugins/DrsXrTestContent\"\\]\\n(\\t[^\\n]*\\n)*", "why": "test content plugin"}
@@ -31,7 +31,7 @@
       {"kind": "testOnly", "regex": "(?m)^- `Plugins/DrsXrTestContent`.*\\n", "why": "test content plugin"},
       {"kind": "replace", "test": "is the UE 5.8 host project for developing and testing **DrsXrFramework**", "xr": "is a UE 5.8 project built on **DrsXrFramework**", "why": "project description"},
       {"kind": "testOnly", "regex": "(?m)^- \\*\\*DrsXrFramework must never depend on this project\\*\\*.*\\n", "why": "dev-only tooling"},
-      {"kind": "testOnly", "regex": " The `\\.uproject` also enables the MCP editor plugins [^\\n]*?`GameFeatureData` assets\\.", "why": "MCP editor plugins"},
+      {"kind": "testOnly", "regex": " The `\\.uproject` also enables two kinds of dev-only editor tooling: [^\\n]*?`AIAssistant` plugin\\.", "why": "dev-only editor tooling: the MCP editor plugins and AIAssistant"},
       {"kind": "testOnly", "regex": "(?ms)^## Tooling\\n.*?(?=^## |\\Z)", "why": "MCP tooling section"}
     ],
     "README.md": [

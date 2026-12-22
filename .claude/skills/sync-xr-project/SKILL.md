@@ -42,6 +42,7 @@ Its output is short: one line each for the range, pointers out of step and the c
    - **Carry:** shared config (`DefaultEngine.ini`, `DefaultInput.ini`, `DefaultDeviceProfiles.ini`, `Android/AndroidEngine.ini`, other shared `Config/*.ini`); `.gitignore`, `.gitattributes` and `.gitmodules`; the shared text of `CLAUDE.md`, `README.md` and `Docs/GitWorkflow.md`; `Source/` module files; submodule bumps.
    - **Skip:** MCP tooling, `.claude/`, `UETestTool.ini`, and project identity (`ProjectID`, `SecurityToken`, `com.drs.xrtest`, names, descriptions).
    - **Ask:** anything the script labels ASK; a file that exists in only one project; a hunk that mixes shared and test-only text; anything unclear.
+   - **A renamed binary asset** (a map or `.uasset` in `Content/`) shows as two files, each in only one project. If the file is identical in both before the rename and nothing else references it, carry it by copying the new file over and deleting the old one (unstaged), then carry the config lines that name it. Otherwise ask: the rename may need the editor in DrsXrProject.
 4. Show the sorted plan and wait for a yes. In check mode, stop here.
 5. Apply the carried changes to DrsXrProject, and leave them **unstaged**:
    - **Text:** edit the files to match the script's `expected` side for each carried hunk. Keep each file's own line endings. Never apply DrsXrProject-only identity text from the test project.
