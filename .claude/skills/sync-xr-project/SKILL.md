@@ -9,7 +9,7 @@ DrsXrProject is a separate UE 5.8 project created from DrsXrTestProject without 
 
 ## How it works
 
-[`scripts/compare.py`](scripts/compare.py) reads both projects' `HEAD` trees, never their working trees. It renames `DrsXrTestProject` to `DrsXrProject` (paths and text), and removes the expected differences: skipped paths, identity values, test-only lines. Whatever is left is drift. It also compares the three submodule pointers. It labels each drifting file from history:
+[`scripts/compare.py`](scripts/compare.py) reads both projects' `HEAD` trees, never their working trees. It renames `DrsXrTestProject` to `DrsXrProject` (paths and text), and removes the expected differences: skipped paths, identity values, test-only lines. Whatever is left is drift. It also compares the submodule pointers. It labels each drifting file from history:
 
 - **CARRY:** the test project changed it in range, and DrsXrProject didn't.
 - **ASK:** DrsXrProject changed it itself, both projects changed it, or it is older drift.
@@ -51,7 +51,7 @@ Its output is short: one line each for the range, pointers out of step and the c
 7. Report in a few lines, without repeating the script's output or listing skipped files:
    - what was carried
    - anything you skipped on your own judgement, and anything waiting on an answer
-   - the `Synced-From:` trailer, for both the commit and the PR description (DrsXrProject is squash-merged). With nothing to carry, an empty commit (`--allow-empty`) can hold it.
+   - the `Synced-From:` trailer, for both the commit and the PR description (DrsXrProject is squash-merged). DrsXrProject's `Docs/GitWorkflow.md` asks for it too, in a section only that project has: never remove it or carry it back. With nothing to carry, an empty commit (`--allow-empty`) can hold it.
 
    The user commits it themself.
 
