@@ -1,6 +1,6 @@
 ---
 name: sync-xr-project
-description: Carry shared changes from DrsXrTestProject over to DrsXrProject (config, .gitignore/.gitattributes, shared CLAUDE.md/README/GitWorkflow text, submodule pointers), or check the two projects for drift. Use whenever the user asks to propagate, port, carry over, mirror or sync changes to DrsXrProject, to bring DrsXrProject up to date or in step with the test project, or to check or diff the two projects, including for a given commit range, PR or date.
+description: Carry shared changes from DrsXrTestProject over to DrsXrProject (config, .gitignore/.gitattributes, shared AGENTS.md/README/GitWorkflow text, submodule pointers), or check the two projects for drift. Use whenever the user asks to propagate, port, carry over, mirror or sync changes to DrsXrProject, to bring DrsXrProject up to date or in step with the test project, or to check or diff the two projects, including for a given commit range, PR or date.
 ---
 
 # Sync DrsXrTestProject → DrsXrProject
@@ -39,7 +39,7 @@ Its output is short: one line each for the range, pointers out of step and the c
    - **diverged**, or a commit the test project never pointed at: report it, propose the nearest earlier test-project pointer, and ask.
    - **unknown**: fetch inside the test project's submodule and run again.
 3. Sort every hunk, file and pointer into **carry**, **skip** or **ask**:
-   - **Carry:** shared config (`DefaultEngine.ini`, `DefaultInput.ini`, `DefaultDeviceProfiles.ini`, `Android/AndroidEngine.ini`, other shared `Config/*.ini`); `.gitignore`, `.gitattributes` and `.gitmodules`; the shared text of `CLAUDE.md`, `README.md` and `Docs/GitWorkflow.md`; `Source/` module files; submodule bumps.
+   - **Carry:** shared config (`DefaultEngine.ini`, `DefaultInput.ini`, `DefaultDeviceProfiles.ini`, `Android/AndroidEngine.ini`, other shared `Config/*.ini`); `.gitignore`, `.gitattributes` and `.gitmodules`; the shared text of `AGENTS.md`, `README.md` and `Docs/GitWorkflow.md`; `Source/` module files; submodule bumps.
    - **Skip:** MCP tooling, `.claude/`, `UETestTool.ini`, and project identity (`ProjectID`, `SecurityToken`, `com.drs.xrtest`, names, descriptions).
    - **Ask:** anything the script labels ASK; a file that exists in only one project; a hunk that mixes shared and test-only text; anything unclear.
    - **A renamed binary asset** (a map or `.uasset` in `Content/`) shows as two files, each in only one project. If the file is identical in both before the rename and nothing else references it, carry it by copying the new file over and deleting the old one (unstaged), then carry the config lines that name it. Otherwise ask: the rename may need the editor in DrsXrProject.

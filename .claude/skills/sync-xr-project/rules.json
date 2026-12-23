@@ -3,7 +3,7 @@
   "rename": [["DrsXrTestProject", "DrsXrProject"]],
   "skipPaths": [
     {"glob": "Plugins/DrsXrTestContent", "why": "test content plugin, used only by the test project"},
-    {"glob": ".claude/**", "why": "Claude Code settings and skills for the test project"},
+    {"glob": ".claude/**", "why": "the test project's skills and Claude Code settings"},
     {"glob": ".mcp.json", "why": "MCP tooling"},
     {"glob": "Config/UETestTool.ini", "why": "test-tool settings"}
   ],
@@ -27,12 +27,12 @@
     ".gitmodules": [
       {"kind": "testOnly", "regex": "\\[submodule \"Plugins/DrsXrTestContent\"\\]\\n(\\t[^\\n]*\\n)*", "why": "test content plugin"}
     ],
-    "CLAUDE.md": [
+    "AGENTS.md": [
       {"kind": "testOnly", "regex": "(?m)^- `Plugins/DrsXrTestContent`.*\\n", "why": "test content plugin"},
       {"kind": "replace", "test": "is the UE 5.8 host project for developing and testing **DrsXrFramework**", "xr": "is a UE 5.8 project built on **DrsXrFramework**", "why": "project description"},
       {"kind": "testOnly", "regex": "(?m)^- \\*\\*DrsXrFramework must never depend on this project\\*\\*.*\\n", "why": "dev-only tooling"},
       {"kind": "testOnly", "regex": " The `\\.uproject` also enables two kinds of dev-only editor tooling: [^\\n]*?`AIAssistant` plugin\\.", "why": "dev-only editor tooling: the MCP editor plugins and AIAssistant"},
-      {"kind": "testOnly", "regex": "(?ms)^## Tooling\\n.*?(?=^## |\\Z)", "why": "MCP tooling section"}
+      {"kind": "testOnly", "regex": "(?ms)^## Tooling\\n.*?(?=^## |\\Z)", "why": "tooling section: MCP servers, skills and Claude Code"}
     ],
     "README.md": [
       {"kind": "replace", "test": "The development and test environment for [DrsXrFramework](https://github.com/DrStevenWright/DrsXrFramework),\non Unreal Engine 5.8. It holds test content and dev-only tooling that the framework itself\nmust never depend on. DrsXrFramework development happens in this project's\n`Plugins/DrsXrFramework` submodule.", "xr": "An XR project built on [DrsXrFramework](https://github.com/DrStevenWright/DrsXrFramework),\non Unreal Engine 5.8. The framework is included as the `Plugins/DrsXrFramework` submodule.", "why": "project introduction"}

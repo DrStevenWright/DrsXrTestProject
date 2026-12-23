@@ -15,7 +15,7 @@ Source files never go into a repository. They live in a `DrsAssets` folder next 
 | Skybox | `HDRIs` |
 | Whole Kenney kit | `Kits/Kenney/<kit>` |
 
-Fetch only what the user picked. Check the licence first: CC0 by preference, CC-BY only with a credit the user accepts, nothing that bans redistributing the asset (rules in `Plugins/DrsXrTestContent/CLAUDE.md`).
+Fetch only what the user picked. Check the licence first: CC0 by preference, CC-BY only with a credit the user accepts, nothing that bans redistributing the asset (rules in `Plugins/DrsXrTestContent/AGENTS.md`).
 
 ## Poly Haven
 
