@@ -5,7 +5,7 @@ description: Import a fetched asset from DrsAssets into the DrsXrTestContent plu
 
 # Prepare an asset in DrsXrTestContent
 
-Runs in the open editor. If it is closed, ask the user to open it. Editor Python runs through `mcp__rider__ue_execute_python` (Rider's link to the editor); the Unreal MCP tools (`mcp__plugin_unreal-mcp_unreal-mcp__*`) give thumbnails, viewport captures and static mesh tools. Their glTF import doesn't work (FBX and OBJ only), so imports go through the module below.
+Runs in the open editor. If it is closed, ask the user to open it. It needs a way to run Python in the editor (for example Rider's MCP, `mcp__rider__ue_execute_python`), and the editor's own MCP server (in Claude Code, `mcp__plugin_unreal-mcp_unreal-mcp__*`), whose tools give thumbnails, viewport captures and static mesh tools. The server's glTF import doesn't work (FBX and OBJ only), so imports go through the module below.
 
 Profiling and optimisation on the headset are a separate, later phase. Here the budget check uses editor counts only.
 
@@ -23,9 +23,9 @@ import drs_prepare as d; importlib.reload(d)
 
 ## Layout and names
 
-The rules are under Layout and Tiling in `Plugins/DrsXrTestContent/CLAUDE.md`. In short:
+The rules are under Layout and Tiling in `Plugins/DrsXrTestContent/AGENTS.md`. In short:
 
-- Each asset's mesh goes in `/DrsXrTestContent/Props/<Group>/<Asset>/`, in one of the groups the plugin's `CLAUDE.md` lists, where `<Asset>` is the source's name in PascalCase, without a number the source adds only to tell its own variants apart (`wooden_table_02` → `WoodenTable`). Keep the number if another asset here already has the name.
+- Each asset's mesh goes in `/DrsXrTestContent/Props/<Group>/<Asset>/`, in one of the groups the plugin's `AGENTS.md` lists, where `<Asset>` is the source's name in PascalCase, without a number the source adds only to tell its own variants apart (`wooden_table_02` → `WoodenTable`). Keep the number if another asset here already has the name.
 - A material made for that object's own UVs goes there too, named for the object: `MI_<Asset>`, `T_<Asset>_D`, `_N`, `_ARM`.
 - A tiling material is shared: it goes in `/DrsXrTestContent/Materials/<Material>/`, named for the surface (`WoodFineBrown`), as `MI_<Material>` and `T_<Material>_D` and so on. Before importing one, check `Materials/` for a shared material that already fits.
 - Shared masters live in `/DrsXrTestContent/Materials/`. `M_Prop` takes `BaseColor`, `Normal` and `ARM` texture parameters (AO, roughness and metallic in R, G and B) and is one-sided. Use it for props with that texture set. `M_Foliage` is the same plus an `Opacity` texture, masked and two-sided, for leaves. A new kind of surface (glass, emissive) needs a new master, so ask first.
@@ -49,14 +49,14 @@ Every call below takes the asset as `"<Group>/<Asset>"` (such as `"Plants/Potted
    - A source in several pieces, or with several variants side by side, is joined first in Blender with `DrsAssets/Meshes/PolyHaven/combine_plant_blender.py`, into a new `.glb` beside the download.
 6. **Collision:**
    - Simple boxes, `d.set_box_collision("<Asset>", [((cx, cy, cz), (sx, sy, sz)), …])` in cm. Use one per solid part, found from `d.vertex_heights` and `d.footprints`.
-   - Use convex hulls (`generate_convex_collisions` in the MCP StaticMeshTools) only for rounded shapes boxes fit badly.
+   - Use convex hulls (`generate_convex_collisions` in the server's StaticMeshTools) only for rounded shapes boxes fit badly.
    - The hands pass through static meshes, so collision is for pushed objects landing and bouncing, and for traces such as the laser.
 7. **Lightmap:** a source without lightmap UVs (most foliage) gets `d.generate_lightmap("<Asset>", 64)`. Lighting it from the volumetric lightmap alone leaves it too dark.
-8. **LODs:** only when `report` says `lods_needed` (2,000 triangles or more). Then use `generate_lods` in the MCP StaticMeshTools, for example `[0.5, 0.25]`.
+8. **LODs:** only when `report` says `lods_needed` (2,000 triangles or more). Then use `generate_lods` in the server's StaticMeshTools, for example `[0.5, 0.25]`.
 9. **Budget check:** `d.report("<Asset>")` gives the size, triangles, LODs, material slots, Nanite, collision shapes and textures.
-   - Compare them with the plugin's budget (`Plugins/DrsXrTestContent/CLAUDE.md`).
+   - Compare them with the plugin's budget (`Plugins/DrsXrTestContent/AGENTS.md`).
    - Flag anything over it, but don't simplify unasked: that is the user's call.
-10. **Show it:** take a thumbnail with `CaptureAssetImage` from the MCP EditorAppToolset.
+10. **Show it:** take a thumbnail with `CaptureAssetImage` from the server's EditorAppToolset.
    - The image comes back as base64 in a saved result file. Decode it to a PNG in the scratchpad, look at it, and tell the user what it shows.
    - Ask the user to approve the asset before Record.
 
