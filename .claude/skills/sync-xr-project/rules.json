@@ -38,6 +38,7 @@
       {"kind": "replace", "test": "The development and test environment for [DrsXrFramework](https://github.com/DrStevenWright/DrsXrFramework),\non Unreal Engine 5.8. It holds test content and dev-only tooling that the framework itself\nmust never depend on. DrsXrFramework development happens in this project's\n`Plugins/DrsXrFramework` submodule.", "xr": "An XR project built on [DrsXrFramework](https://github.com/DrStevenWright/DrsXrFramework),\non Unreal Engine 5.8. The framework is included as the `Plugins/DrsXrFramework` submodule.", "why": "project introduction"}
     ],
     "Docs/GitWorkflow.md": [
+      {"kind": "ignore", "regex": "(?ms)^## Syncs from DrsXrTestProject\\n.*?(?=^## |\\Z)", "why": "DrsXrProject's own rule for the Synced-From trailer"},
       {"kind": "testOnly", "regex": "(?ms)^## Commits\\n.*?(?=^## |\\Z)", "why": "the test project's own commit history"}
     ]
   }
