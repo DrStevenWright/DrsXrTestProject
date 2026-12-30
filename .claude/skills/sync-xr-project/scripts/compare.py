@@ -49,8 +49,8 @@ def tree(repo, rev):
 
 
 def worktree_tree(repo):
-    """Like tree(), but for the working tree: files on disk, submodules at their checked-out commit."""
-    out = git(repo, "ls-files", "-z", binary=True).decode("utf-8")
+    """Like tree(), but for the working tree: files on disk, new ones included, and submodules at their checked-out commit."""
+    out = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard", binary=True).decode("utf-8")
     entries = {}
     for path in filter(None, out.split("\0")):
         full = Path(repo) / path
