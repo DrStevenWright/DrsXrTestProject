@@ -39,7 +39,7 @@ Its output is short: one line each for the range, pointers out of step and the c
    - **diverged**, or a commit the test project never pointed at: report it, propose the nearest earlier test-project pointer, and ask.
    - **unknown**: fetch inside the test project's submodule and run again.
 3. Sort every hunk, file and pointer into **carry**, **skip** or **ask**:
-   - **Carry:** shared config (`DefaultEngine.ini`, `DefaultInput.ini`, `DefaultDeviceProfiles.ini`, `Android/AndroidEngine.ini`, other shared `Config/*.ini`); `.gitignore`, `.gitattributes` and `.gitmodules`; the shared text of `AGENTS.md`, `README.md` and `Docs/GitWorkflow.md`; `Source/` module files; submodule bumps.
+   - **Carry:** shared config (`DefaultEngine.ini`, `DefaultInput.ini`, `DefaultDeviceProfiles.ini`, `Android/AndroidEngine.ini`, other shared `Config/*.ini`); `.gitignore`, `.gitattributes` and `.gitmodules`; the shared text of `AGENTS.md`, `README.md` and `ProjectRules/GitWorkflow.md`; `Source/` module files; submodule bumps.
    - **Skip:** MCP tooling, `.claude/`, `UETestTool.ini`, and project identity (`ProjectID`, `SecurityToken`, `com.drs.xrtest`, names, descriptions).
    - **Ask:** anything the script labels ASK; a file that exists in only one project; a hunk that mixes shared and test-only text; anything unclear.
    - **A renamed binary asset** (a map or `.uasset` in `Content/`) shows as two files, each in only one project. If the file is identical in both before the rename and nothing else references it, carry it by copying the new file over and deleting the old one (unstaged), then carry the config lines that name it. Otherwise ask: the rename may need the editor in DrsXrProject.
@@ -51,7 +51,7 @@ Its output is short: one line each for the range, pointers out of step and the c
 7. Report in a few lines, without repeating the script's output or listing skipped files:
    - what was carried
    - anything you skipped on your own judgement, and anything waiting on an answer
-   - the `Synced-From:` trailer, for both the commit and the PR description (DrsXrProject is squash-merged). DrsXrProject's `Docs/GitWorkflow.md` asks for it too, in a section only that project has: never remove it or carry it back. With nothing to carry, an empty commit (`--allow-empty`) can hold it.
+   - the `Synced-From:` trailer, for both the commit and the PR description (DrsXrProject is squash-merged). DrsXrProject's `ProjectRules/GitWorkflow.md` asks for it too, in a section only that project has: never remove it or carry it back. With nothing to carry, an empty commit (`--allow-empty`) can hold it.
 
    The user commits it themself.
 
