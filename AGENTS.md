@@ -11,7 +11,7 @@ DrsXrTestProject is the UE 5.8 host project for developing and testing **DrsXrFr
 - `Plugins/DrsXrTestContent` is the content plugin for the test and showroom maps, a submodule ([DrStevenWright/DrsXrTestContent](https://github.com/DrStevenWright/DrsXrTestContent)), used only by this project. Its source files stay outside git, in a `DrsAssets` folder next to the project; its own `AGENTS.md` has the asset rules.
 - **DrsXrFramework must never depend on this project**, including its dev-only tooling such as the MCP editor plugins.
 - The project enables only `DrsCore`, which enables the rest of the framework through its `.uplugin`. The `.uproject` also enables two kinds of dev-only editor tooling: the MCP editor plugins (`ModelContextProtocol`, `AllToolsets`, `Terminal`), which bring in GameFeatures, which is why `DefaultGame.ini` scans `GameFeatureData` assets; and the experimental `AIAssistant` plugin.
-- `Config/DefaultEngine.ini` sets `/DrsCore/BP_DrsGameMode` as the global game mode and `/DrsCore/BP_DrsGameInstance` as the game instance, and holds the XR rendering and Android/Quest packaging settings, with `Config/Android/AndroidEngine.ini`. Those follow `Plugins/DrsXrFramework/Docs/ProjectSettings.md`, which says which ones the framework needs; only the package and display names are this project's own.
+- `Config/DefaultEngine.ini` sets `/DrsCore/BP_DrsGameMode` as the global game mode and `/DrsCore/BP_DrsGameInstance` as the game instance, and holds the XR rendering and Android/Quest packaging settings, with `Config/Android/AndroidEngine.ini`. Comments there say which ones the framework depends on, and why; keep them when you change a setting. Only the package and display names are this project's own.
 
 ## Commands
 
@@ -27,7 +27,7 @@ To rebuild without regenerating project files:
 & "<EngineDir>\Engine\Build\BatchFiles\Build.bat" DrsXrTestProjectEditor Win64 Development -Project="<root>\DrsXrTestProject.uproject" -WaitMutex
 ```
 
-The framework's check commands are under Commands in `Plugins/DrsXrFramework/AGENTS.md`, and its test command is in `Plugins/DrsXrFramework/Docs/Testing.md`; use `DrsXrTestProject.uproject` as the host, and run the checks inside `Plugins/DrsXrFramework`.
+The framework's check commands are under Commands in `Plugins/DrsXrFramework/AGENTS.md`, and its test command is in `Plugins/DrsXrFramework/ProjectRules/Testing.md`; use `DrsXrTestProject.uproject` as the host, and run the checks inside `Plugins/DrsXrFramework`.
 
 ## Conventions
 
@@ -35,7 +35,7 @@ The shared conventions are [DevConventions](https://github.com/DrStevenWright/De
 
 - **Code style:** [`Conventions/UnrealCpp.md`](Conventions/UnrealCpp.md). In short: Epic's standard with the `Drs` prefix, except that arguments and locals are camelCase with no `b`, and every code file starts with the MIT copyright line.
 - **Assets:** [`Conventions/UnrealAssets.md`](Conventions/UnrealAssets.md). In short: Epic's type prefixes (`BP_`, `M_`, `T_`), no `Drs` in an asset name, except a Blueprint named for its parent class (`BP_DrsPawn` for `ADrsPawn`).
-- **Git:** [`Docs/GitWorkflow.md`](Docs/GitWorkflow.md), which builds on [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits (`feat(core): summary`), no breaking-change markers while the framework's major version is 0, no AI attribution, squash merges. Framework changes go in the submodule first, with their own PR; the pointer here moves only after that PR merges, to its squash commit on DrsXrFramework `main`.
+- **Git:** [`ProjectRules/GitWorkflow.md`](ProjectRules/GitWorkflow.md), which builds on [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits (`feat(core): summary`), no breaking-change markers while the framework's major version is 0, no AI attribution, squash merges. Framework changes go in the submodule first, with their own PR; the pointer here moves only after that PR merges, to its squash commit on DrsXrFramework `main`.
 
 ## The MetaXR fork
 
